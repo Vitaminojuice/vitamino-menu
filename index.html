@@ -6,38 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171717">
   <meta name="description" content="منوی آنلاین آبمیوه بستنی ویتامینو در مشهد">
-  <title>منوی ویتامینو | آبمیوه بستنی</title>
+  <title>منوی ویتامینو | Vitamino</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
   <style>
     :root {
-      --bg: #111111;
-      --surface: #1c1c1c;
-      --surface2: #252525;
-      --yellow: #f5d52a;
-      --white: #ffffff;
-      --muted: #a5a5a5;
-      --border: rgba(255,255,255,.08);
+      --bg: #171717;
+      --panel: #222222;
+      --panel2: #292929;
+      --yellow: #f5df35;
+      --text: #ffffff;
+      --muted: #b7b7b7;
+      --border: #383838;
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
-    html {
-      scroll-behavior: smooth;
     }
 
     body {
+      margin: 0;
       background: var(--bg);
-      color: var(--white);
-      font-family: 'Vazirmatn', sans-serif;
-      line-height: 1.8;
+      color: var(--text);
+      font-family: "Vazirmatn", sans-serif;
     }
 
     a {
@@ -46,73 +40,50 @@
     }
 
     .container {
-      width: min(1100px, 92%);
+      width: min(100% - 32px, 850px);
       margin: auto;
     }
 
     header {
-      padding: 35px 0 28px;
       text-align: center;
-      background: radial-gradient(ellipse at top, #33301b 0%, #171717 55%, #111 100%);
-      border-bottom: 1px solid var(--border);
+      padding: 35px 0 24px;
     }
 
     .logo {
-      width: 125px;
-      height: 125px;
+      width: 115px;
+      height: 115px;
       object-fit: contain;
-      margin-bottom: 12px;
+      display: block;
+      margin: 0 auto 12px;
     }
 
-    .brand-name {
-      font-size: 29px;
+    header h1 {
+      margin: 0;
+      font-size: 27px;
+      color: var(--yellow);
       font-weight: 800;
-      color: var(--yellow);
     }
 
-    .subtitle {
+    header p {
       color: var(--muted);
+      margin: 7px 0 0;
       font-size: 14px;
-      margin-top: 5px;
-    }
-
-    .slogan {
-      color: var(--yellow);
-      font-size: 13px;
-      margin-top: 10px;
-    }
-
-    .intro {
-      text-align: center;
-      padding: 28px 0 20px;
-    }
-
-    .intro h1 {
-      font-size: 23px;
-      margin-bottom: 6px;
-    }
-
-    .intro p {
-      color: var(--muted);
-      font-size: 13px;
     }
 
     .search-box {
-      margin: 20px auto 22px;
-      max-width: 550px;
+      margin: 12px 0 18px;
     }
 
     .search-box input {
       width: 100%;
-      padding: 15px 20px;
-      border-radius: 14px;
       border: 1px solid var(--border);
-      background: var(--surface);
+      background: var(--panel);
       color: white;
+      border-radius: 14px;
+      padding: 15px;
       font-family: inherit;
-      font-size: 14px;
+      font-size: 15px;
       outline: none;
-      transition: .2s;
     }
 
     .search-box input:focus {
@@ -123,7 +94,7 @@
       display: flex;
       gap: 9px;
       overflow-x: auto;
-      padding: 5px 0 18px;
+      padding: 4px 0 15px;
       scrollbar-width: none;
     }
 
@@ -134,26 +105,24 @@
     .category-btn {
       flex: 0 0 auto;
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: #ddd;
-      padding: 9px 17px;
+      background: var(--panel);
+      color: white;
       border-radius: 30px;
+      padding: 9px 16px;
       font-family: inherit;
       font-size: 13px;
       cursor: pointer;
-      transition: .2s;
     }
 
-    .category-btn.active,
-    .category-btn:hover {
+    .category-btn.active {
       background: var(--yellow);
-      color: #171717;
       border-color: var(--yellow);
+      color: #171717;
       font-weight: 700;
     }
 
     .menu-section {
-      margin: 22px 0 32px;
+      margin: 18px 0 25px;
       scroll-margin-top: 15px;
     }
 
@@ -161,124 +130,107 @@
       display: flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
+      color: var(--yellow);
       font-size: 19px;
       font-weight: 800;
     }
 
-    .section-title::before {
+    .section-title::after {
       content: "";
-      width: 5px;
-      height: 25px;
-      background: var(--yellow);
-      border-radius: 5px;
+      height: 1px;
+      background: var(--border);
+      flex: 1;
     }
 
-    .menu-grid {
+    .items {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 11px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
     }
 
-    .menu-item {
-      background: var(--surface);
+    .item {
+      background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 13px;
-      padding: 13px 15px;
+      border-radius: 12px;
+      padding: 12px 13px;
       font-size: 14px;
-      transition: .2s;
+      font-weight: 500;
     }
 
-    .menu-item:hover {
-      border-color: rgba(245,213,42,.5);
-      background: var(--surface2);
-      transform: translateY(-2px);
-    }
-
-    .menu-item.hidden {
-      display: none;
-    }
-
-    .menu-section.hidden {
-      display: none;
-    }
-
-    .empty-message {
+    .empty {
       display: none;
       text-align: center;
       color: var(--muted);
-      padding: 35px 10px;
+      padding: 30px 10px;
     }
 
     footer {
-      margin-top: 45px;
-      padding: 30px 0;
-      background: #191919;
       border-top: 1px solid var(--border);
+      margin-top: 35px;
+      padding: 25px 0 35px;
       text-align: center;
     }
 
-    .footer-title {
+    footer h2 {
       color: var(--yellow);
-      font-size: 20px;
-      font-weight: 800;
-      margin-bottom: 8px;
+      font-size: 19px;
+      margin: 0 0 12px;
     }
 
-    .footer-desc {
+    footer p {
       color: var(--muted);
       font-size: 13px;
-      margin-bottom: 18px;
+      line-height: 2;
+      margin: 5px 0;
     }
 
-    .footer-links {
+    .contact-links {
       display: flex;
-      justify-content: center;
       flex-wrap: wrap;
+      justify-content: center;
       gap: 10px;
+      margin-top: 17px;
     }
 
-    .footer-links a {
-      background: var(--surface2);
+    .contact-links a {
+      background: var(--panel2);
       border: 1px solid var(--border);
-      padding: 10px 16px;
+      padding: 10px 15px;
       border-radius: 10px;
       font-size: 13px;
-      transition: .2s;
     }
 
-    .footer-links a:hover {
-      color: var(--yellow);
+    .contact-links a:hover {
       border-color: var(--yellow);
+      color: var(--yellow);
     }
 
     .copyright {
+      margin-top: 22px;
       color: #777;
       font-size: 11px;
-      margin-top: 25px;
     }
 
-    @media (max-width: 700px) {
-      .menu-grid {
-        grid-template-columns: repeat(2, 1fr);
+    @media (max-width: 480px) {
+      .container {
+        width: min(100% - 24px, 850px);
       }
 
-      .brand-name {
-        font-size: 25px;
+      header {
+        padding-top: 25px;
       }
 
-      .intro h1 {
-        font-size: 20px;
+      .logo {
+        width: 100px;
+        height: 100px;
       }
 
-      .menu-item {
-        font-size: 13px;
-        padding: 11px;
+      header h1 {
+        font-size: 23px;
       }
-    }
 
-    @media (max-width: 360px) {
-      .menu-grid {
+      .items {
         grid-template-columns: 1fr;
       }
     }
@@ -286,94 +238,44 @@
 </head>
 
 <body>
-
-  <header>
-    <div class="container">
-      <img
-        src="vitamino_logo_extracted.png"
-        alt="لوگوی ویتامینو"
-        class="logo"
-      >
-
-      <div class="brand-name">ویتامینو</div>
-      <div class="subtitle">آبمیوه بستنی ویتامینو</div>
-      <div class="slogan">طعم واقعی لذت</div>
-    </div>
+  <header class="container">
+    <img class="logo" src="vitamino_logo_extracted.png" alt="لوگوی ویتامینو">
+    <h1>منوی ویتامینو</h1>
+    <p>آبمیوه بستنی ویتامینو</p>
   </header>
 
   <main class="container">
-
-    <section class="intro">
-      <h1>منوی ویتامینو</h1>
-      <p>طعم دلخواهت رو انتخاب کن!</p>
-    </section>
-
     <div class="search-box">
       <input
-        type="search"
         id="searchInput"
+        type="search"
         placeholder="جست‌وجو در منو..."
-        autocomplete="off"
+        aria-label="جست‌وجو در منو"
       >
     </div>
 
-    <nav class="categories" id="categories">
-      <button class="category-btn active" data-category="all">همه</button>
-      <button class="category-btn" data-category="juice">آبمیوه‌ها</button>
-      <button class="category-btn" data-category="milk">میکس شیر</button>
-      <button class="category-btn" data-category="icecream">بستنی‌ها</button>
-      <button class="category-btn" data-category="glasse">گلاسه‌ها</button>
-      <button class="category-btn" data-category="icepack">آیس‌پک‌ها</button>
-      <button class="category-btn" data-category="shake">شیک‌ها</button>
-      <button class="category-btn" data-category="coffee">قهوه‌ها</button>
-      <button class="category-btn" data-category="hot">بار گرم</button>
-      <button class="category-btn" data-category="herbal">دمنوش‌ها</button>
-      <button class="category-btn" data-category="tea">چای</button>
-      <button class="category-btn" data-category="cake">کیک‌ها</button>
-    </nav>
-
-    <div id="menuContainer"></div>
-    <div class="empty-message" id="emptyMessage">
-      محصولی با این نام پیدا نشد.
-    </div>
-
+    <nav class="categories" id="categories"></nav>
+    <div id="menu"></div>
+    <div class="empty" id="empty">موردی پیدا نشد.</div>
   </main>
 
   <footer>
     <div class="container">
-      <div class="footer-title">آبمیوه بستنی ویتامینو</div>
-
-      <div class="footer-desc">
-        مشهد، تقاطع عبدالمطلب ۶۴ و خیام ۵۱
+      <h2>ویتامینو</h2>
+      <p>مشهد، تقاطع عبدالمطلب ۶۴ و خیام ۵۱</p>
+      <div class="contact-links">
+        <a href="tel:09009892689">تماس با ما</a>
+        <a href="https://instagram.com/Vitamino.juice" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
+        <a href="https://www.google.com/maps/search/?api=1&query=مشهد+تقاطع+عبدالمطلب+64+و+خیام+51" target="_blank" rel="noopener noreferrer">مسیریابی</a>
       </div>
-
-      <div class="footer-links">
-
-        <a href="https://instagram.com/Vitamino.juice" target="_blank" rel="noopener">
-          اینستاگرام ویتامینو
-        </a>
-
-        <a href="tel:09009892689">
-          تماس با ویتامینو: 09009892689
-        </a>
-
-        <a href="https://www.google.com/maps/search/?api=1&query=مشهد+تقاطع+عبدالمطلب+۶۴+و+خیام+۵۱" target="_blank" rel="noopener">
-          مسیریابی
-        </a>
-
-      </div>
-
-      <div class="copyright">
-        تمامی حقوق برای ویتامینو محفوظ است.
-      </div>
+      <div class="copyright">Vitamino Juice & Ice Cream</div>
     </div>
   </footer>
 
   <script>
     const menuData = [
       {
-        id: "juice",
-        title: "آبمیوه‌ها",
+        name: "آبمیوه‌ها",
         items: [
           "موهیتو",
           "لیموناد",
@@ -393,13 +295,12 @@
           "آب هندوانه",
           "آب سیب زنجفیل",
           "اکسیر سرماخوردگی",
-          "رد جویس",
-          "جینجر شات"
+          "رد جویس (آب انار و آناناس و آب زرشک)",
+          "جینجر شات (آب لیمو، زنجفیل، فلفل سیاه و دارچین)"
         ]
       },
       {
-        id: "milk",
-        title: "میکس شیر",
+        name: "میکس شیر",
         items: [
           "شیر موز",
           "شیر موز بستنی",
@@ -431,15 +332,10 @@
         ]
       },
       {
-        id: "icecream",
-        title: "بستنی‌ها",
+        name: "بستنی‌ها",
         items: [
-          "بستنی سنتی ساده نونی",
-          "بستنی سنتی مغزدار نونی",
-          "بستنی سنتی ساده ظرفی",
-          "بستنی سنتی مغزدار ظرفی",
-          "بستنی سنتی ساده کیلویی",
-          "بستنی سنتی مغزدار کیلویی",
+          "بستنی سنتی ساده و مغزدار (نونی و ظرفی)",
+          "بستنی سنتی ساده و مغزدار کیلویی",
           "بستنی اسکوپی",
           "بستنی قیفی ساده",
           "بستنی قیفی بیسکوییتی",
@@ -447,8 +343,7 @@
         ]
       },
       {
-        id: "glasse",
-        title: "گلاسه‌ها",
+        name: "گلاسه‌ها",
         items: [
           "کافه گلاسه",
           "نوتلا گلاسه",
@@ -462,46 +357,43 @@
         ]
       },
       {
-        id: "icepack",
-        title: "آیس‌پک‌ها",
+        name: "آیس‌پک‌ها",
         items: [
-          "آیس‌پک نوتلا",
-          "آیس‌پک بیسکوییت",
-          "آیس‌پک کره بادام زمینی",
-          "آیس‌پک موز",
-          "آیس‌پک توت فرنگی",
-          "آیس‌پک شاتوت",
-          "آیس‌پک انبه",
-          "آیس‌پک زعفران",
-          "آیس‌پک کارامل",
-          "آیس‌پک وانیل",
-          "آیس‌پک بلوبری",
-          "آیس‌پک پسته زعفران",
-          "آیس‌پک طالبی",
-          "آیس‌پک استوایی"
+          "نوتلا",
+          "بیسکوییت",
+          "کره بادام زمینی",
+          "موز",
+          "توت فرنگی",
+          "شاتوت",
+          "انبه",
+          "زعفران",
+          "کارامل",
+          "وانیل",
+          "بلوبری",
+          "پسته زعفران",
+          "طالبی",
+          "استوایی"
         ]
       },
       {
-        id: "shake",
-        title: "شیک‌ها",
+        name: "شیک‌ها",
         items: [
-          "شیک نوتلا",
-          "شیک بیسکوییت",
-          "شیک کره بادام زمینی",
-          "شیک موز",
-          "شیک توت فرنگی",
-          "شیک شاتوت",
-          "شیک انبه",
-          "شیک زعفران",
-          "شیک کارامل",
-          "شیک پسته زعفران",
-          "شیک طالبی",
-          "شیک استوایی"
+          "نوتلا",
+          "بیسکوییت",
+          "کره بادام زمینی",
+          "موز",
+          "توت فرنگی",
+          "شاتوت",
+          "انبه",
+          "زعفران",
+          "کارامل",
+          "پسته زعفران",
+          "طالبی",
+          "استوایی"
         ]
       },
       {
-        id: "coffee",
-        title: "قهوه‌ها",
+        name: "قهوه‌ها",
         items: [
           "اسپرسو سینگل",
           "اسپرسو دوبل",
@@ -509,26 +401,25 @@
           "آیس امریکانو",
           "لاته",
           "آیس لاته",
-          "آیس لاته وانیل",
-          "آیس لاته نارگیل",
-          "آیس لاته فندق",
-          "آیس لاته کارامل",
-          "آیس لاته شکلات",
+          "آیس لاته با طعم وانیل",
+          "آیس لاته با طعم نارگیل",
+          "آیس لاته با طعم فندق",
+          "آیس لاته با طعم کارامل",
+          "آیس لاته با طعم شکلات",
           "موکا",
           "آیس موکا",
-          "آیس موکا وانیل",
-          "آیس موکا نارگیل",
-          "آیس موکا فندق",
-          "آیس موکا کارامل",
-          "آیس موکا شکلات",
+          "آیس موکا با طعم وانیل",
+          "آیس موکا با طعم نارگیل",
+          "آیس موکا با طعم فندق",
+          "آیس موکا با طعم کارامل",
+          "آیس موکا با طعم شکلات",
           "آفاگاتو",
           "رومانو",
           "اورنج اسپرسو"
         ]
       },
       {
-        id: "hot",
-        title: "بار گرم",
+        name: "بار گرم",
         items: [
           "کاپوچینو",
           "هات چاکلت",
@@ -538,22 +429,20 @@
         ]
       },
       {
-        id: "herbal",
-        title: "دمنوش‌ها",
+        name: "دمنوش‌ها",
         items: [
-          "دمنوش آرامش",
-          "دمنوش لاغری",
-          "دمنوش انرژی‌زا",
-          "دمنوش به لیمو",
-          "دمنوش ترش",
-          "دمنوش نعنا",
-          "دمنوش آویشن",
-          "دمنوش بابونه"
+          "آرامش",
+          "لاغری",
+          "انرژی‌زا",
+          "به لیمو",
+          "ترش",
+          "نعنا",
+          "آویشن",
+          "بابونه"
         ]
       },
       {
-        id: "tea",
-        title: "چای",
+        name: "چای",
         items: [
           "چای کرک زعفران",
           "چای مراکشی",
@@ -561,8 +450,7 @@
         ]
       },
       {
-        id: "cake",
-        title: "کیک‌ها",
+        name: "کیک‌ها",
         items: [
           "کیک ترامیسو",
           "کاپ کیک",
@@ -576,71 +464,67 @@
       }
     ];
 
-    const menuContainer = document.getElementById("menuContainer");
+    const menuElement = document.getElementById("menu");
+    const categoriesElement = document.getElementById("categories");
     const searchInput = document.getElementById("searchInput");
-    const emptyMessage = document.getElementById("emptyMessage");
-    const categoryButtons = document.querySelectorAll(".category-btn");
+    const emptyElement = document.getElementById("empty");
 
-    let activeCategory = "all";
+    let activeCategory = "همه";
 
-    function renderMenu() {
-      const searchValue = searchInput.value.trim().toLowerCase();
+    function renderCategories() {
+      const names = ["همه", ...menuData.map(section => section.name)];
 
-      menuContainer.innerHTML = "";
-      let totalVisible = 0;
+      categoriesElement.innerHTML = names.map(name => `
+        <button
+          class="category-btn ${name === activeCategory ? "active" : ""}"
+          type="button"
+          data-category="${name}"
+        >${name}</button>
+      `).join("");
 
-      menuData.forEach(section => {
-        if (activeCategory !== "all" && activeCategory !== section.id) {
-          return;
-        }
-
-        const filteredItems = section.items.filter(item =>
-          item.toLowerCase().includes(searchValue)
-        );
-
-        if (filteredItems.length === 0) return;
-
-        totalVisible += filteredItems.length;
-
-        const sectionElement = document.createElement("section");
-        sectionElement.className = "menu-section";
-
-        const title = document.createElement("h2");
-        title.className = "section-title";
-        title.textContent = section.title;
-
-        const grid = document.createElement("div");
-        grid.className = "menu-grid";
-
-        filteredItems.forEach(item => {
-          const card = document.createElement("div");
-          card.className = "menu-item";
-          card.textContent = item;
-          grid.appendChild(card);
+      categoriesElement.querySelectorAll("button").forEach(button => {
+        button.addEventListener("click", () => {
+          activeCategory = button.dataset.category;
+          renderCategories();
+          renderMenu();
         });
-
-        sectionElement.appendChild(title);
-        sectionElement.appendChild(grid);
-        menuContainer.appendChild(sectionElement);
       });
-
-      emptyMessage.style.display = totalVisible === 0 ? "block" : "none";
     }
 
-    categoryButtons.forEach(button => {
-      button.addEventListener("click", () => {
-        categoryButtons.forEach(btn => btn.classList.remove("active"));
-        button.classList.add("active");
+    function renderMenu() {
+      const query = searchInput.value.trim().toLocaleLowerCase("fa");
 
-        activeCategory = button.dataset.category;
-        renderMenu();
-      });
-    });
+      const filteredSections = menuData
+        .filter(section =>
+          activeCategory === "همه" || section.name === activeCategory
+        )
+        .map(section => ({
+          ...section,
+          items: section.items.filter(item =>
+            item.toLocaleLowerCase("fa").includes(query)
+          )
+        }))
+        .filter(section => section.items.length > 0);
+
+      menuElement.innerHTML = filteredSections.map((section, index) => `
+        <section class="menu-section">
+          <div class="section-title">${section.name}</div>
+          <div class="items">
+            ${section.items.map(item => `
+              <div class="item">${item}</div>
+            `).join("")}
+          </div>
+        </section>
+      `).join("");
+
+      emptyElement.style.display =
+        filteredSections.length === 0 ? "block" : "none";
+    }
 
     searchInput.addEventListener("input", renderMenu);
 
+    renderCategories();
     renderMenu();
   </script>
-
 </body>
 </html>
