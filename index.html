@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#171717">
   <meta name="description" content="منوی آنلاین آبمیوه بستنی ویتامینو در مشهد">
-  <title>منوی ویتامینو | Vitamino</title>
+  <title>منوی ویتامینو | آبمیوه بستنی</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -123,7 +123,6 @@
 
     .menu-section {
       margin: 18px 0 25px;
-      scroll-margin-top: 15px;
     }
 
     .section-title {
@@ -238,6 +237,7 @@
 </head>
 
 <body>
+
   <header class="container">
     <img class="logo" src="vitamino_logo_extracted.png" alt="لوگوی ویتامینو">
     <h1>منوی ویتامینو</h1>
@@ -245,6 +245,7 @@
   </header>
 
   <main class="container">
+
     <div class="search-box">
       <input
         id="searchInput"
@@ -255,25 +256,41 @@
     </div>
 
     <nav class="categories" id="categories"></nav>
+
     <div id="menu"></div>
     <div class="empty" id="empty">موردی پیدا نشد.</div>
+
   </main>
 
   <footer>
     <div class="container">
       <h2>ویتامینو</h2>
+
       <p>مشهد، تقاطع عبدالمطلب ۶۴ و خیام ۵۱</p>
+
       <div class="contact-links">
         <a href="tel:09009892689">تماس با ما</a>
-        <a href="https://instagram.com/Vitamino.juice" target="_blank" rel="noopener noreferrer">اینستاگرام</a>
-        <a href="https://www.google.com/maps/search/?api=1&query=مشهد+تقاطع+عبدالمطلب+64+و+خیام+51" target="_blank" rel="noopener noreferrer">مسیریابی</a>
+
+        <a
+          href="https://instagram.com/Vitamino.juice"
+          target="_blank"
+          rel="noopener noreferrer"
+        >اینستاگرام ویتامینو</a>
+
+        <a
+          href="https://www.google.com/maps/search/?api=1&query=مشهد+تقاطع+عبدالمطلب+64+و+خیام+51"
+          target="_blank"
+          rel="noopener noreferrer"
+        >مسیریابی</a>
       </div>
+
       <div class="copyright">Vitamino Juice & Ice Cream</div>
     </div>
   </footer>
 
   <script>
     const menuData = [
+
       {
         name: "آبمیوه‌ها",
         items: [
@@ -295,10 +312,11 @@
           "آب هندوانه",
           "آب سیب زنجفیل",
           "اکسیر سرماخوردگی",
-          "رد جویس (آب انار و آب زرشک)",
+          "ردجویس (آب انار و آب زرشک)",
           "جینجر شات (آب لیمو، زنجفیل، فلفل سیاه و دارچین)"
         ]
       },
+
       {
         name: "میکس شیر",
         items: [
@@ -331,6 +349,7 @@
           "شیر کره بادام زمینی مخصوص"
         ]
       },
+
       {
         name: "بستنی‌ها",
         items: [
@@ -342,6 +361,7 @@
           "بستنی قیفی مخصوص"
         ]
       },
+
       {
         name: "گلاسه‌ها",
         items: [
@@ -356,6 +376,7 @@
           "سانشاین"
         ]
       },
+
       {
         name: "آیس‌پک‌ها",
         items: [
@@ -375,6 +396,7 @@
           "استوایی"
         ]
       },
+
       {
         name: "شیک‌ها",
         items: [
@@ -392,6 +414,7 @@
           "استوایی"
         ]
       },
+
       {
         name: "قهوه‌ها",
         items: [
@@ -418,6 +441,7 @@
           "اورنج اسپرسو"
         ]
       },
+
       {
         name: "بار گرم",
         items: [
@@ -428,6 +452,7 @@
           "ماچا"
         ]
       },
+
       {
         name: "دمنوش‌ها",
         items: [
@@ -441,6 +466,7 @@
           "بابونه"
         ]
       },
+
       {
         name: "چای",
         items: [
@@ -449,6 +475,7 @@
           "چای سیاه"
         ]
       },
+
       {
         name: "کیک‌ها",
         items: [
@@ -462,6 +489,7 @@
           "کیک بستنی"
         ]
       }
+
     ];
 
     const menuElement = document.getElementById("menu");
@@ -472,7 +500,10 @@
     let activeCategory = "همه";
 
     function renderCategories() {
-      const names = ["همه", ...menuData.map(section => section.name)];
+      const names = [
+        "همه",
+        ...menuData.map(section => section.name)
+      ];
 
       categoriesElement.innerHTML = names.map(name => `
         <button
@@ -496,7 +527,8 @@
 
       const filteredSections = menuData
         .filter(section =>
-          activeCategory === "همه" || section.name === activeCategory
+          activeCategory === "همه" ||
+          section.name === activeCategory
         )
         .map(section => ({
           ...section,
@@ -506,9 +538,10 @@
         }))
         .filter(section => section.items.length > 0);
 
-      menuElement.innerHTML = filteredSections.map((section, index) => `
+      menuElement.innerHTML = filteredSections.map(section => `
         <section class="menu-section">
           <div class="section-title">${section.name}</div>
+
           <div class="items">
             ${section.items.map(item => `
               <div class="item">${item}</div>
@@ -526,5 +559,6 @@
     renderCategories();
     renderMenu();
   </script>
+
 </body>
 </html>
