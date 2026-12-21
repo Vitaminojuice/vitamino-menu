@@ -1,0 +1,341 @@
+
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f5c400">
+<title>منوی آنلاین ویتامینو</title>
+<style>
+:root{
+--yellow:#f5c400;
+--dark:#292929;
+--green:#16834a;
+--red:#b42318;
+}
+*{box-sizing:border-box}
+body{
+margin:0;background:#f7f7f5;color:var(--dark);
+font-family:Tahoma,Arial,sans-serif;line-height:1.8
+}
+header{
+background:linear-gradient(135deg,#292929,#444);
+color:white;text-align:center;padding:28px 16px 22px;
+border-bottom:6px solid var(--yellow)
+}
+.logo{
+width:116px;height:116px;object-fit:contain;
+background:white;border-radius:50%;padding:5px
+}
+header h1{margin:8px 0 0;font-size:30px;color:var(--yellow)}
+header p{margin:2px 0;color:#eee}
+.wrap{max-width:1000px;margin:auto;padding:18px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0 18px}
+input[type=search]{
+flex:1;min-width:190px;padding:13px 15px;
+border:1px solid #ddd;border-radius:12px;font:inherit
+}
+button{font:inherit;cursor:pointer;border:0;border-radius:10px;padding:10px 14px}
+.adminbtn{background:var(--dark);color:white}
+.adminbtn.active{background:var(--yellow);color:#222}
+.categories{display:flex;gap:8px;overflow-x:auto;padding:4px 0 12px}
+.cat{white-space:nowrap;background:white;border:1px solid #e5e5e5;color:#333}
+.cat.active{background:var(--yellow);border-color:var(--yellow);font-weight:bold}
+.notice{
+background:#fff8d9;border:1px solid #f0dc83;
+border-radius:12px;padding:10px 14px;margin:8px 0 16px;
+font-size:13px;color:#554600
+}
+.section{margin:18px 0 24px}
+.section h2{
+font-size:20px;margin:0 0 10px;padding:8px 12px;
+border-right:5px solid var(--yellow);
+background:white;border-radius:8px
+}
+.items{
+display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:9px
+}
+.item{
+display:flex;align-items:center;justify-content:space-between;
+gap:10px;background:white;border:1px solid #eee;
+border-radius:12px;padding:11px 12px;min-height:54px
+}
+.item-name{font-size:14px}
+.status{
+font-size:11px;white-space:nowrap;border-radius:30px;
+padding:3px 9px;background:#e8f6ed;color:var(--green)
+}
+.status.out{background:#fdebea;color:var(--red)}
+.status.ask{background:#f1efff;color:#5b45a5}
+.admin .status{display:none}
+.admin .item{align-items:flex-start}
+.controls{display:none;gap:5px;flex-wrap:wrap}
+.admin .controls{display:flex}
+.controls button{font-size:11px;padding:4px 7px;background:#eee}
+footer{
+margin-top:30px;background:#292929;color:white;text-align:center;
+padding:22px 14px;border-top:5px solid var(--yellow);font-size:14px
+}
+footer a{color:var(--yellow);text-decoration:none}
+footer p{margin:5px}
+.empty{display:none;text-align:center;padding:25px;color:#777}
+@media(max-width:520px){
+header h1{font-size:25px}
+.logo{width:100px;height:100px}
+.wrap{padding:12px}
+.items{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<img class="logo"
+src="ei_1791559673351-removebg-preview (1).png"
+alt="لوگوی ویتامینو">
+<h1>ویتامینو</h1>
+<p>آبمیوه بستنی | منوی آنلاین</p>
+</header>
+
+<main class="wrap" id="app">
+<div class="tools">
+<input id="search" type="search" placeholder="جست‌وجو در منو...">
+<button class="adminbtn" id="adminBtn">مدیریت موجودی</button>
+</div>
+
+<div class="notice">
+برای اطلاع از موجودی روز محصولات، وضعیت هر مورد را بررسی کنید.
+قیمت‌ها در منوی آنلاین درج نشده‌اند.
+</div>
+
+<nav class="categories" id="categories"></nav>
+<div id="menu"></div>
+<div class="empty" id="empty">موردی پیدا نشد.</div>
+</main>
+
+<footer>
+<p><strong>آبمیوه بستنی ویتامینو</strong></p>
+<p>مشهد، تقاطع عبدالمطلب ۶۴ و خیام ۵۱</p>
+<p>
+<a href="https://instagram.com/Vitamino.juice"
+target="_blank" rel="noopener">
+اینستاگرام: @Vitamino.juice
+</a>
+</p>
+</footer>
+
+<script>
+const menuData = [
+
+{category:"آبمیوه‌ها",items:[
+"موهیتو","لیموناد","آب پرتقال","آب انار","آب سیب",
+"آب طالبی","آب طالبی بستنی","آب هویچ","آب هویچ بستنی",
+"آب توت فرنگی","آب شاتوت","آب آناناس","آب کرفس",
+"آب انبه","آب زرشک","آب هندوانه","آب سیب زنجفیل",
+"اکسیر سرماخوردگی","رد جویس (آب انار و آناناس و آب زرشک)",
+"جینجر شات (آب لیمو، زنجفیل، فلفل سیاه و دارچین)"
+]},
+
+{category:"میکس شیر",items:[
+"شیر موز","شیر موز بستنی","شیر موز مخصوص",
+"شیر خرما","شیر خرما بستنی","شیر خرما مخصوص",
+"شیر نارگیل","شیر نارگیل بستنی","شیر نارگیل مخصوص",
+"شیر انبه","شیر انبه بستنی","شیر انبه مخصوص",
+"شیر پسته","شیر پسته بستنی","شیر پسته مخصوص",
+"شیر شاتوت","شیر شاتوت بستنی","شیر شاتوت مخصوص",
+"شیر توت فرنگی","شیر توت فرنگی بستنی","شیر توت فرنگی مخصوص",
+"شیر موز شکلات","شیر موز شکلات بستنی","شیر موز شکلات مخصوص",
+"شیر کره بادام زمینی","شیر کره بادام زمینی بستنی",
+"شیر کره بادام زمینی مخصوص"
+]},
+
+{category:"بستنی‌ها",items:[
+"بستنی سنتی ساده (نونی)","بستنی سنتی مغزدار (نونی)",
+"بستنی سنتی ساده (ظرفی)","بستنی سنتی مغزدار (ظرفی)",
+"بستنی سنتی ساده کیلویی","بستنی سنتی مغزدار کیلویی",
+"بستنی اسکوپی","بستنی قیفی ساده",
+"بستنی قیفی بیسکوییتی","بستنی قیفی مخصوص"
+]},
+
+{category:"گلاسه‌ها",items:[
+"کافه گلاسه","نوتلا گلاسه","بیسکوییت گلاسه",
+"کارامل گلاسه","توت فرنگی گلاسه","شاتوت گلاسه",
+"موز گلاسه","وانیل گلاسه","سانشاین"
+]},
+
+{category:"آیس‌پک‌ها",items:[
+"آیس پک نوتلا","آیس پک بیسکوییت",
+"آیس پک کره بادام زمینی","آیس پک موز",
+"آیس پک توت فرنگی","آیس پک شاتوت",
+"آیس پک انبه","آیس پک زعفران","آیس پک کارامل",
+"آیس پک وانیل","آیس پک بلوبری","آیس پک پسته زعفران",
+"آیس پک طالبی","آیس پک استوایی"
+]},
+
+{category:"شیک‌ها",items:[
+"شیک نوتلا","شیک بیسکوییت","شیک کره بادام زمینی",
+"شیک موز","شیک توت فرنگی","شیک شاتوت",
+"شیک انبه","شیک زعفران","شیک کارامل",
+"شیک پسته زعفران","شیک طالبی","شیک استوایی"
+]},
+
+{category:"قهوه‌ها",items:[
+"اسپرسو سینگل","اسپرسو دوبل","امریکانو","آیس امریکانو",
+"لاته","آیس لاته","آیس لاته وانیل","آیس لاته نارگیل",
+"آیس لاته فندق","آیس لاته کارامل","آیس لاته شکلات",
+"موکا","آیس موکا","آیس موکا وانیل","آیس موکا نارگیل",
+"آیس موکا فندق","آیس موکا کارامل","آیس موکا شکلات",
+"آفاگاتو","رومانو","اورنج اسپرسو"
+]},
+
+{category:"بار گرم",items:[
+"کاپوچینو","هات چاکلت","نسکافه","ماسالا","ماچا"
+]},
+
+{category:"دمنوش‌ها",items:[
+"دمنوش آرامش","دمنوش لاغری","دمنوش انرژی‌زا",
+"دمنوش به لیمو","دمنوش ترش","دمنوش نعنا",
+"دمنوش آویشن","دمنوش بابونه"
+]},
+
+{category:"چای",items:[
+"چای کرک زعفران","چای مراکشی","چای سیاه"
+]},
+
+{category:"کیک‌ها",items:[
+"کیک ترامیسو","کاپ کیک","کیک هویچ",
+"کیک هویچ گردو","کیک شکلاتی","کیک باقلوا",
+"کیک خامه‌ای","کیک بستنی"
+]}
+
+];
+
+const states=["موجود","ناموجود","استعلام موجودی"];
+const key="vitamino-menu-status-v1";
+
+let saved={};
+try{
+saved=JSON.parse(localStorage.getItem(key)||"{}");
+}catch(e){}
+
+let active="همه";
+let admin=false;
+
+const categoriesEl=document.getElementById("categories");
+const menuEl=document.getElementById("menu");
+const searchEl=document.getElementById("search");
+const emptyEl=document.getElementById("empty");
+const app=document.getElementById("app");
+const adminBtn=document.getElementById("adminBtn");
+
+function save(){
+localStorage.setItem(key,JSON.stringify(saved));
+}
+
+function render(){
+
+const q=searchEl.value.trim().toLocaleLowerCase("fa");
+categoriesEl.innerHTML="";
+
+["همه",...menuData.map(x=>x.category)].forEach(c=>{
+const b=document.createElement("button");
+b.className="cat"+(active===c?" active":"");
+b.textContent=c;
+b.onclick=()=>{
+active=c;
+render();
+};
+categoriesEl.appendChild(b);
+});
+
+menuEl.innerHTML="";
+let count=0;
+
+menuData
+.filter(s=>active==="همه"||s.category===active)
+.forEach(section=>{
+
+const matches=section.items.filter(n=>
+n.toLocaleLowerCase("fa").includes(q)
+);
+
+if(!matches.length)return;
+count+=matches.length;
+
+const sec=document.createElement("section");
+sec.className="section";
+
+const h=document.createElement("h2");
+h.textContent=section.category;
+sec.appendChild(h);
+
+const grid=document.createElement("div");
+grid.className="items";
+
+matches.forEach(name=>{
+
+const id=section.category+"::"+name;
+const state=saved[id]||"موجود";
+
+const card=document.createElement("article");
+card.className="item";
+
+const label=document.createElement("span");
+label.className="item-name";
+label.textContent=name;
+
+const right=document.createElement("div");
+
+const badge=document.createElement("span");
+badge.className="status"+
+(state==="ناموجود"?" out":
+state==="استعلام موجودی"?" ask":"");
+badge.textContent=state;
+
+right.appendChild(badge);
+
+const controls=document.createElement("div");
+controls.className="controls";
+
+states.forEach(st=>{
+const btn=document.createElement("button");
+btn.type="button";
+btn.textContent=st;
+
+btn.onclick=()=>{
+saved[id]=st;
+save();
+render();
+};
+
+controls.appendChild(btn);
+});
+
+right.appendChild(controls);
+card.append(label,right);
+grid.appendChild(card);
+
+});
+
+sec.appendChild(grid);
+menuEl.appendChild(sec);
+
+});
+
+emptyEl.style.display=count?"none":"block";
+}
+
+adminBtn.addEventListener("click",()=>{
+admin=!admin;
+app.classList.toggle("admin",admin);
+adminBtn.classList.toggle("active",admin);
+adminBtn.textContent=admin?"پایان مدیریت":"مدیریت موجودی";
+});
+
+searchEl.addEventListener("input",render);
+
+render();
+</script>
+</body>
+</html>
